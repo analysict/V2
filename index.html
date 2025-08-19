@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="#0a1226" name="theme-color"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<title>Remy — Trader FX • Programme Pro ICT &amp; IPDA</title>
+<meta content="Programme professionnel pour traders exigeants : méthodologie ICT &amp; IPDA, analyse technique, gestion du risque. Cohorte, coaching 1:1 &amp; groupe." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<style>
+    :root{
+      --bg:#0a1226; --ink:#eef4ff;
+      --card:#0f1a3a; --radius:18px; --w:1140px;
+      --muted:#c2d0ea;
+      --sky:#7ab6ff; --ice:#cfe5ff; --violet:#8c80ff; --lilac:#c7b3ff; --cyan:#67e3ff;
+      --grad-cta: linear-gradient(90deg, var(--ice), var(--sky), var(--violet), var(--ice));
+      --grad-underline: linear-gradient(90deg, var(--ice), var(--sky));
+      --grad-border: linear-gradient(120deg, rgba(199,179,255,.35), rgba(207,229,255,.35), rgba(122,182,255,.35));
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
+    a{color:#d6e6ff;text-decoration:none}
+    .container{max-width:var(--w); margin:0 auto; padding:0 18px; text-align:center}
+    .section{padding:96px 0; position:relative}
+    .title-xl{font-size:48px;line-height:1.1;margin:0 0 14px;font-weight:900;text-align:center; letter-spacing:-.02em}
+    .title-lg{font-size:34px;line-height:1.22;margin:0 0 12px;font-weight:900;text-align:center}
+    .title-md{font-size:22px;line-height:1.3;margin:0 0 10px;font-weight:800;text-align:center}
+    .lead{color:#d6e5ff;font-size:20px;line-height:1.6;max-width:920px;margin:12px auto 0;text-align:center}
+    p,li,summary,div,span{color:#e8f0ff;text-align:center}
+
+    .card{padding:26px;border-radius:var(--radius);border:1px solid rgba(255,255,255,.09);
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      max-width:980px;margin-left:auto;margin-right:auto; position:relative; box-shadow:0 12px 36px rgba(9,14,28,.35)}
+    .card.fancy::before{
+      content:"";position:absolute;inset:0;border-radius:var(--radius);padding:1px;
+      background:var(--grad-border);
+      -webkit-mask:linear-gradient(#0000 0, #000 0) content-box, linear-gradient(#000 0, #000 0);
+      -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;
+    }
+
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      border:1px solid rgba(255,255,255,.16);
+      background:linear-gradient(180deg, rgba(207,229,255,.25), rgba(207,229,255,.10));
+      color:#0b1424;padding:14px 18px;border-radius:14px;
+      transition:transform .2s ease,box-shadow .2s ease, background .2s ease; margin:4px; min-height:48px; min-width:48px; font-weight:800}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(106,168,255,.28)}
+    .btn.secondary{background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.04)); color:#eaf1ff}
+    .btn.cta{ background:var(--grad-cta); background-size:220% 100%; color:#0c1221; border-color:rgba(179,206,255,.65);}
+    .btn.block{width:100%}
+
+    .tag{display:inline-block;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);color:#cfe0ff;margin:4px 6px;font-size:12px}
+    .tag.vip{background:rgba(199,179,255,.12); border-color:rgba(199,179,255,.35); color:#f2ecff}
+    .highlight{background:linear-gradient(90deg, rgba(199,179,255,.28), rgba(199,179,255,.10));
+      -webkit-box-decoration-break:clone; box-decoration-break:clone; padding:0 .25em; border-radius:.25em}
+
+    /* Header — brand only */
+    header.nav{position:sticky;top:0;z-index:40;background:rgba(10,16,30,.65);backdrop-filter:saturate(130%) blur(8px);
+      border-bottom:1px solid rgba(255,255,255,.08)}
+    header .inner{display:flex;align-items:center;justify-content:center;gap:12px;height:64px; padding:0 12px}
+    .brand{display:flex;gap:12px;align-items:center; font-weight:900}
+    .brand-gem{inline-size:22px; block-size:22px; border-radius:7px; background:linear-gradient(90deg, var(--ice), var(--sky), var(--violet)); box-shadow:0 0 0 2px rgba(255,255,255,.06) inset}
+    .brand-name{font-weight:900; letter-spacing:.3px}
+    .brand-sub{opacity:.85; font-size:13px; margin-left:6px}
+
+    /* Ambient background */
+    body::before{
+      content:""; position:fixed; inset:-10vmax -10vmax auto -10vmax; height:60vmax; z-index:-1;
+      background:
+        radial-gradient(40vmax 35vmax at 15% 20%, rgba(199,179,255,.14), transparent 60%),
+        radial-gradient(40vmax 35vmax at 85% 15%, rgba(122,182,255,.14), transparent 60%),
+        radial-gradient(46vmax 28vmax at 50% 95%, rgba(103,227,255,.12), transparent 60%);
+      pointer-events:none;
+    }
+
+    .gradient-title{
+      background:linear-gradient(90deg,#dbe7ff,#bcd4ff,#8c80ff,#c7b3ff,#dbe7ff);
+      background-size:260% 100%;
+      -webkit-background-clip:text;background-clip:text;color:#dbe7ff;
+    }
+    .under{height:3px;width:140px;margin:10px auto;border-radius:999px;background:var(--grad-underline);box-shadow:0 6px 24px rgba(146,188,255,.28)}
+
+    /* ---------- HERO OPENINGS: new clean banner ---------- */
+    .hero-band{display:grid; gap:12px; justify-items:center; padding:22px; border-radius:20px;
+      border:1px solid rgba(255,255,255,.14);
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      max-width:980px; margin:26px auto 0;
+    }
+    .hero-row{display:flex; gap:10px; flex-wrap:wrap; justify-content:center; align-items:center}
+    .chip{display:inline-flex; align-items:center; gap:8px; font-weight:800; font-size:13px; letter-spacing:.2px;
+      padding:8px 12px; border-radius:999px; background:rgba(199,179,255,.20);
+      color:#f7f3ff; border:1px solid rgba(199,179,255,.45)}
+    .chip.sky{background:rgba(122,182,255,.20); border-color:rgba(122,182,255,.45); color:#f6fbff}
+    .chip.neutral{background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.20); color:#eaf1ff}
+    .hero-cta{display:flex; gap:10px; flex-wrap:wrap; justify-content:center}
+    .note{font-size:12px;color:#c2d0ea}
+
+    /* ---------- PRICING ---------- */
+    #plans{overflow:hidden}
+    #plans::before{content:""; position:absolute; inset:0; z-index:-1;
+      background:
+        radial-gradient(50% 40% at 50% 0%, rgba(199,179,255,.12), transparent 60%),
+        radial-gradient(40% 40% at 0% 100%, rgba(122,182,255,.10), transparent 60%),
+        radial-gradient(40% 40% at 100% 100%, rgba(103,227,255,.10), transparent 60%);
+    }
+
+    .pricing{display:flex;justify-content:center;align-items:stretch;gap:28px;flex-wrap:nowrap}
+    .price-card{display:flex;flex-direction:column; border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:28px;background:
+      linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03)); text-align:left; position:relative; overflow:hidden;
+      transition:transform .25s ease, box-shadow .25s ease; min-height:560px}
+    .price-card:hover{transform:translateY(-3px); box-shadow:0 18px 60px rgba(98,153,255,.25)}
+    .price-card .ribbon{opacity:0.25; font-size:11px; top:10px; right:-32px; padding:6px 54px; border-radius:6px; font-weight:700; letter-spacing:.2px; 
+      position:absolute; top:14px; right:-42px; transform:rotate(35deg); color:#0e1220;
+      background:linear-gradient(90deg, var(--ice), var(--sky), var(--violet)); padding:8px 64px; font-size:12px; font-weight:800; letter-spacing:.3px; box-shadow:0 6px 26px rgba(0,0,0,.25)
+    }
+    .price-card.monthly{border-color:rgba(179,206,255,.55)}
+    .price-card.lifetime{border-color:rgba(199,179,255,.55)}
+
+    .title-plan{font-weight:900; font-size:20px; margin:0 0 2px}
+    .price{font-size:44px;font-weight:900;margin:10px 0 6px;line-height:1; color:#fff}
+    .amount{display:inline-block}
+    .underline{display:block; height:4px; width:120px; background:var(--grad-underline); border-radius:999px; margin-top:6px}
+
+    .per{font-size:14px;color:#0d1324;background:rgba(255,255,255,.90); padding:2px 8px; border-radius:999px; margin-left:8px}
+    
+    .features{display:flex;flex-direction:column;gap:10px;margin:8px 0 16px}
+    .feature{display:flex;align-items:flex-start;gap:10px;color:#e8f0ff}
+    .tick{width:18px;height:18px;border-radius:5px;background:linear-gradient(90deg, var(--ice), var(--sky), var(--violet))}
+
+    .cta-wrap{margin-top:auto}
+    .btn.block{width:100%}
+
+    /* FAQ details */
+    details{padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,.10);
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); text-align:left}
+    details summary{cursor:pointer;font-weight:700;margin:-4px 0 6px;text-align:left}
+
+    /* Footer */
+    footer{padding:60px 0;border-top:1px solid rgba(255,255,255,.10);
+      background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.05))}
+    .note-foot{font-size:12px;color:#c2d0ea}
+
+    /* Scroll progress (lightweight) */
+    #scrollbar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#93c1ff,#e8ddff);z-index:1000;will-change:width}
+
+    /* Mobile */
+    @media(max-width:980px){
+      .pricing{grid-template-columns:1fr}
+      .price-card{min-height:auto}
+      .title-xl{font-size:36px}
+      .title-lg{font-size:28px}
+      .lead{font-size:18px}
+      .section{padding:72px 0}
+      header .inner{height:60px}
+      .container{padding:0 14px}
+    }
+    @media(max-width:420px){
+      .title-xl{font-size:30px}
+      .title-lg{font-size:24px}
+      .lead{font-size:16px; line-height:1.55}
+      .btn{width:100%}
+      .tag{font-size:11px}
+    }
+  
+
+
+
+
+
+
+.pricing{display:flex;justify-content:center;align-items:stretch;gap:28px;flex-wrap:nowrap}
+.price-card{display:flex;flex-direction:column;justify-content:space-between}
+.price-card .features{flex-grow:1}
+.price-card .cta-wrap{margin-top:auto;display:flex;flex-direction:column;justify-content:flex-end;min-height:150px}
+.price-card .btn.block{margin-top:auto;align-self:stretch}
+.price-card .note{text-align:center}
+
+
+.divider{height:2px;background:rgba(255,255,255,.16);margin:20px 0;border-radius:2px}
+
+</style>
+</head>
+<body>
+<div id="scrollbar"></div>
+<!-- Header (brand only) -->
+<header class="nav">
+<div class="container inner">
+<div class="brand">
+<span aria-hidden="true" class="brand-gem"></span>
+<span class="brand-name">Remy</span>
+<span class="brand-sub">— Trader FX</span>
+</div>
+</div>
+</header>
+<!-- HERO -->
+<section class="section" id="hero">
+<div class="container">
+<span class="tag vip">ICT • IPDA • Indices US/UE • XAUUSD</span>
+<h1 class="title-xl gradient-title">Un cadre <em class="highlight">opérationnel</em> pour traders avancés.</h1>
+<div class="under"></div>
+<p class="lead">Analyse technique exigeante, lecture de la liquidité et gestion du risque. Focus : indices liquides, paires majeures et <strong class="highlight">XAUUSD</strong>. Pas de promesses — un processus.</p>
+<!-- New clean band -->
+<div class="hero-band">
+<div class="hero-row">
+<div class="cohorte-box" style="background: var(--card); border-radius: var(--radius); padding: 24px; text-align: center; border:1px solid transparent; background-clip: padding-box, border-box; background-origin: border-box; background-image: linear-gradient(var(--card), var(--card)), var(--grad-border);">
+<h2 style="margin:0; font-size:1.4rem; font-weight:700; background:var(--grad-cta); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">
+        Prochaine session exclusive
+      </h2>
+<p style="margin:6px 0 14px; color:var(--muted); font-size:1rem;">Début le 30 septembre — Places limitées</p>
+<div id="countdown" style="font-size:1.2rem; font-weight:600; display:flex; justify-content:center; gap:18px; margin-top:10px;"></div>
+</div>
+<script>
+    // Compte à rebours vers le 30 septembre 2025 à 00:00
+    var countdownDate = new Date("Sep 30, 2025 00:00:00").getTime();
+    var x = setInterval(function() {
+      var now = new Date().getTime();
+      var distance = countdownDate - now;
+      var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+      document.getElementById("countdown").innerHTML = 
+        "<div>"+days+"<span style='font-size:0.8rem; display:block; color:var(--muted);'>Jours</span></div>" +
+        "<div>"+hours+"<span style='font-size:0.8rem; display:block; color:var(--muted);'>Heures</span></div>" +
+        "<div>"+minutes+"<span style='font-size:0.8rem; display:block; color:var(--muted);'>Minutes</span></div>" +
+        "<div>"+seconds+"<span style='font-size:0.8rem; display:block; color:var(--muted);'>Secondes</span></div>";
+      if (distance < 0) {
+        clearInterval(x);
+        document.getElementById("countdown").innerHTML = "Session commencée";
+      }
+    }, 1000);
+    </script>
+<script>
+    // Compte à rebours vers le  2025 à 00:00
+    var countdownDate = new Date("Sep 21, 2025 00:00:00").getTime();
+    var x = setInterval(function() {
+      var now = new Date().getTime();
+      var distance = countdownDate - now;
+      var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+      document.getElementById("countdown").innerHTML = 
+        "<div>"+days+"<span style='font-size:0.8rem; display:block; color:var(--muted);'>Jours</span></div>" +
+        "<div>"+hours+"<span style='font-size:0.8rem; display:block; color:var(--muted);'>Heures</span></div>" +
+        "<div>"+minutes+"<span style='font-size:0.8rem; display:block; color:var(--muted);'>Minutes</span></div>" +
+        "<div>"+seconds+"<span style='font-size:0.8rem; display:block; color:var(--muted);'>Secondes</span></div>";
+      if (distance < 0) {
+        clearInterval(x);
+        document.getElementById("countdown").innerHTML = "Session commencée";
+      }
+    }, 1000);
+    </script>
+
+<span class="chip neutral">Places limitées</span>
+</div>
+<div class="hero-cta">
+<a class="btn cta" href="#apply">Candidatez maintenant</a>
+<a class="btn secondary" href="#plans">Voir les plans</a>
+</div>
+<div class="note">Sélection sur dossier. Réponse sous 24–48h.</div>
+</div>
+</div>
+</section>
+<!-- METHOD -->
+<section class="section" id="method">
+<div class="container">
+<h2 class="title-lg gradient-title">La <span class="highlight">méthodologie</span></h2>
+<div class="under"></div>
+<p class="lead">Un cadre reproductible, construit sur ICT &amp; IPDA, pensé pour la longévité et l’autonomie du trader.</p>
+<div class="grid-3" style="margin-top:18px">
+<div class="card fancy">
+<div class="title-md">Cartographie HTF → LTF</div>
+<p>Top-down clair : zones de liquidité, sessions, déclencheurs précis. Chaque étape est vérifiable.</p>
+</div>
+<div class="card fancy">
+<div class="title-md">Risque et exécution</div>
+<p>Risque fixe basé structure, invalidation stricte, gestion par R-multiples. Objectif : robustesse et constance.</p>
+</div>
+<div class="card fancy">
+<div class="title-md">Psy et journaling</div>
+<p>Règles “no-trade”, plan d’exécution, revue hebdomadaire. Discipline d’abord, performance ensuite.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- PLANS -->
+<section class="section" id="plans">
+<div class="container">
+<h2 class="title-lg gradient-title">Plans <span class="highlight">d’accès</span></h2>
+<div class="under"></div>
+<p class="lead">Deux options simples. Même exigence, niveau d’accompagnement au choix.</p>
+<div class="pricing" style="margin-top:18px">
+<!-- Mensuel -->
+<div class="price-card monthly">
+<div class="ribbon">Flexible</div>
+<h3 class="title-plan">Pro Trader — Mensuel</h3>
+<div class="price"><span class="amount">100 €</span><span class="per">/ mois</span></div>
+<span aria-hidden="true" class="underline"></span>
+<div class="divider"></div>
+<div class="features">
+<div class="feature"><span class="tick"></span><span>Accès complet au cursus (ICT &amp; IPDA), playbooks et cas annotés.</span></div>
+<div class="feature"><span class="tick"></span><span>2 sessions de groupe / semaine (format atelier).</span></div>
+<div class="feature"><span class="tick"></span><span>Revue hebdo structurée (plans, exécutions, R-multiples).</span></div>
+<div class="feature"><span class="tick"></span><span>Templates : journaling, risk management, checklists.</span></div>
+<div class="feature"><span class="tick"></span><span>Créneaux 1:1 ponctuels si nécessaire (selon disponibilité).</span></div>
+</div>
+<div class="divider"></div>
+<div class="cta-wrap">
+<a class="btn block cta" href="#apply">Rejoindre en mensuel</a>
+<p class="note" style="margin-top:8px;text-align:left">Résiliable à tout moment. Aucune promesse de gains.</p>
+</div>
+</div>
+<!-- Lifetime -->
+<div class="price-card lifetime">
+<div class="ribbon">Meilleur choix</div>
+<h3 class="title-plan">Pro Trader — Accès à vie</h3>
+<div class="price"><span class="amount">950 €</span><span class="per">à vie</span></div>
+<span aria-hidden="true" class="underline"></span>
+<div class="divider"></div>
+<div class="features">
+<div class="feature"><span class="tick"></span><span>Toutes les mises à jour du cursus incluses, sans limite de durée.</span></div>
+<div class="feature"><span class="tick"></span><span>Accès prioritaire aux ateliers &amp; replays complets.</span></div>
+<div class="feature"><span class="tick"></span><span>Créneaux 1:1 prioritaires (sur disponibilité).</span></div>
+<div class="feature"><span class="tick"></span><span>Accès aux archives &amp; études de cas enrichies.</span></div>
+<div class="feature"><span class="tick"></span><span>Support par email prioritaire.</span></div>
+</div>
+<div class="divider"></div>
+<div class="cta-wrap">
+<a class="btn block cta" href="#apply">Choisir l’accès à vie</a>
+<p class="note" style="margin-top:8px;text-align:left">Paiement unique. Aucun abonnement. Pas de promesses de résultats.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ABOUT -->
+<section class="section" id="about">
+<div class="container">
+<h2 class="title-lg gradient-title">Direction <span class="highlight">programme</span></h2>
+<div class="under"></div>
+<div class="card fancy" style="text-align:left">
+<p style="font-size:18px; line-height:1.7;">
+<strong>Rémy — Direction</strong> : analyse technique approfondie, lecture de la liquidité, structure du marché et exécution disciplinée.
+        </p>
+<p style="font-size:18px; line-height:1.7;">
+<strong>GOLD.T</strong> : approche macro et gestion long terme. Construction de portefeuilles et croissance patrimoniale.
+        </p>
+<p class="note" style="font-size:14px; line-height:1.6;">Deux visions complémentaires : exécution intraday et stratégie long terme.</p>
+</div>
+</div>
+</section>
+<!-- PROOF -->
+<section class="section" id="proof">
+<div class="container">
+<h2 class="title-lg gradient-title"><span class="highlight">Avis</span> de membres</h2>
+<div class="under"></div>
+<div class="grid-3" style="margin-top:18px">
+<div class="card fancy" style="text-align:left">
+<p style="font-size:16px;line-height:1.6;">“Je n’exécute plus au hasard. Le cadre et la revue ont changé mon approche.”</p>
+<p class="note">— N. Delaunay, Paris</p>
+</div>
+<div class="card fancy" style="text-align:left">
+<p style="font-size:16px;line-height:1.6;">“Timing sessions + gestion du risque = cohérence. J’ai arrêté la chasse aux signaux.”</p>
+<p class="note">— A. Caron, Lyon</p>
+</div>
+<div class="card fancy" style="text-align:left">
+<p style="font-size:16px;line-height:1.6;">“Discipline, checklists, R-multiples : enfin un processus mesurable.”</p>
+<p class="note">— L. Ben Amar, Marseille</p>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ -->
+<section class="section" id="faq">
+<div class="container">
+<h2 class="title-lg gradient-title">Questions <span class="highlight">fréquentes</span></h2>
+<div class="under"></div>
+<div class="card fancy" style="text-align:left">
+<details>
+<summary>Proposez-vous des “signaux” d’entrée ?</summary>
+<p>Non. Nous transmettons une méthodologie (ICT &amp; IPDA) pour décider en autonomie, avec mesures claires.</p>
+</details>
+<details>
+<summary>Charge de travail hebdo</summary>
+<p>2 ateliers de groupe + revue hebdomadaire. Créneaux 1:1 si besoin.</p>
+</details>
+<details>
+<summary>À qui s’adresse le programme ?</summary>
+<p>Traders sérieux avec volonté d’appliquer un cadre et de journaliser. Pas de promesses rapides.</p>
+</details>
+<details>
+<summary>Actifs couverts</summary>
+<p>Indices US/UE (Nasdaq, S&amp;P500, DAX), XAUUSD et paires majeures FX. Principes transférables.</p>
+</details>
+<details>
+<summary>En quoi différez-vous des “formations” classiques ?</summary>
+<p>Pas de marketing agressif, pas de promesses. Un standard qualité : règles, mesures, discipline.</p>
+</details>
+<details>
+<summary>Mentorat individuel</summary>
+<p>Créneaux réservés selon disponibilité. Focalisé sur vos blocages spécifiques (psy, méthode, risk).</p>
+</details>
+</div>
+<p class="note" style="margin-top:10px">Avertissement : le trading comporte des risques de perte. N’investissez que des montants que vous êtes prêt à risquer.</p>
+</div>
+</section>
+<!-- APPLY / CONTACT -->
+<section class="section" id="apply">
+<div class="container">
+<h2 class="title-lg gradient-title">Candidater / <span class="highlight">contact</span></h2>
+<div class="under"></div>
+<p class="lead">Priorité aux profils engagés, dans une logique de travail sérieux.</p>
+<form id="apply-form">
+<div class="field" style="display:flex;flex-direction:column;gap:6px;margin:8px 0;text-align:left">
+<label style="font-size:13px;color:#cfe0ff">Nom complet</label>
+<input name="name" placeholder="Ex. Nom Prénom" required="" style="padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#eaf1ff; font-size:16px" type="text"/>
+</div>
+<div class="field" style="display:flex;flex-direction:column;gap:6px;margin:8px 0;text-align:left">
+<label style="font-size:13px;color:#cfe0ff">Email</label>
+<input name="email" placeholder="votrenom@email.com" required="" style="padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#eaf1ff; font-size:16px" type="email"/>
+</div>
+<div class="field" style="display:flex;flex-direction:column;gap:6px;margin:8px 0;text-align:left">
+<label style="font-size:13px;color:#cfe0ff">Votre expérience &amp; objectifs</label>
+<textarea name="about" placeholder="Décrivez votre niveau, vos actifs, et ce que vous attendez du programme." required="" style="min-height:120px;resize:vertical;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#eaf1ff; font-size:16px"></textarea>
+</div>
+<div class="field" style="display:flex;flex-direction:column;gap:6px;margin:8px 0;text-align:left">
+<label style="font-size:13px;color:#cfe0ff">Disponibilités (pour un appel)</label>
+<input name="slot" placeholder="Ex. semaine prochaine, 18h–20h (Paris)" style="padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#eaf1ff; font-size:16px" type="text"/>
+</div>
+<p class="note" style="font-size:12px;opacity:.9;margin-top:10px">En envoyant ce formulaire, vous confirmez votre intérêt. Réponse par email sous 24–48h.</p>
+<div style="margin-top:10px">
+<button class="btn cta" type="submit">📩 Envoyer</button>
+<a class="btn secondary" href="https://wa.me/33650180621?text=Bonjour%2C%20je%20souhaite%20r%C3%A9server%20un%20appel%20concernant%20le%20programme%20Pro." id="book-call" rel="noopener" target="_blank">📞 Réserver un appel</a>
+</div>
+</form>
+<div id="contact" style="margin-top:30px">
+<div class="card fancy" style="max-width:640px;margin:16px auto">
+<div class="title-md">Écrire par email</div>
+<p><a class="btn cta" href="mailto:r.bdss@icloud.com">📩 r.bdss@icloud.com</a></p>
+<p class="note">Réponse sous 24–48h (jours ouvrés).</p>
+</div>
+</div>
+</div>
+</section>
+<footer>
+<div class="container">
+<div style="display:flex;justify-content:center;gap:20px;flex-wrap:wrap;font-size:12px;color:#c2d0ea;margin-bottom:12px">
+<a href="#rgpd" style="color:#c2d0ea">RGPD</a> | 
+        <a href="#cookies" style="color:#c2d0ea">Cookies</a>
+</div>
+<div class="note-foot">© 2025 Remy &amp; GOLD.T — Tous droits réservés.</div>
+</div>
+</footer>
+<script>
+    // Scroll progress (lightweight)
+    const bar = document.getElementById('scrollbar');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+      bar.style.width = scrolled + '%';
+    });
+
+    // Form submit (simulate)
+    document.getElementById('apply-form').addEventListener('submit', function(e){
+      e.preventDefault();
+      alert('Merci. Votre demande a bien été envoyée. Nous revenons par email sous 24–48h.');
+    });
+  </script>
+</body>
+</html>
